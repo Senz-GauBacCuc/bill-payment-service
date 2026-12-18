@@ -1,4 +1,6 @@
-package com.payment.domain;
+package com.payment.domain.account;
+
+import com.payment.domain.common.InvalidAmountException;
 
 public class Account {
 

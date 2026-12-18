@@ -1,5 +1,7 @@
 
-package com.payment.domain;
+package com.payment.domain.account;
+
+import com.payment.domain.common.InvalidAmountException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

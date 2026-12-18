@@ -1,4 +1,4 @@
-package com.payment.domain;
+package com.payment.domain.account;
 
 public class InsufficientFundException extends RuntimeException {
     public InsufficientFundException(String message) {
