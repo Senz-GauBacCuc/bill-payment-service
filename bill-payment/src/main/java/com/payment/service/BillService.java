@@ -5,7 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.payment.domain.bill.Bill;
+import com.payment.domain.bill.BillAlreadyPaidException;
 import com.payment.domain.bill.BillNotFoundException;
+import com.payment.domain.bill.BillType;
 import com.payment.repository.BillRepository;
 
 /**
@@ -19,7 +21,7 @@ public class BillService {
         this.billRepository = billRepository;
     }
 
-    public Bill createBill(String type, long amount, LocalDate dueDate, String provider) {
+    public Bill createBill(BillType type, long amount, LocalDate dueDate, String provider) {
         int id = billRepository.nextId();
         Bill bill = new Bill(id, type, amount, dueDate, provider);
         return billRepository.save(bill);
@@ -30,16 +32,18 @@ public class BillService {
                 .orElseThrow(() -> new BillNotFoundException(id));
     }
 
-    public Bill updateBill(int id, String type, long amount, LocalDate dueDate, String provider) {
+    public Bill updateBill(int id, BillType type, long amount, LocalDate dueDate, String provider) {
         Bill bill = getBill(id);
         bill.update(type, amount, dueDate, provider);
         return billRepository.save(bill);
     }
 
     public void deleteBill(int id) {
-        if (!billRepository.deleteById(id)) {
-            throw new BillNotFoundException(id);
+        Bill bill = getBill(id);
+        if (bill.isPaid()) {
+            throw new BillAlreadyPaidException("Cannot delete a paid bill: " + id);
         }
+        billRepository.deleteById(id);
     }
 
     public List<Bill> listBills() {
